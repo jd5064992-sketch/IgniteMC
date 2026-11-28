@@ -184,4 +184,33 @@ bank:
   min-deposit: 1
   min-withdraw: 1
 
+## IgniteHolograms
+
+Text and item holograms plus configurable leaderboards. Final Ignite Extra.
+
+### Features
+
+- Create named multi-line text holograms (color codes supported)
+- Floating item displays (material or item in hand, CustomModelData)
+- Move, edit lines, clear lines, delete
+- **Leaderboards** defined as YAML files under `plugins/IgniteHolograms/leaderboards/`
+- Built-in stats: player kills, entity kills, deaths, blocks broken, playtime
+- **Money** leaderboard soft-hooks **Ignite** economy when present
+- Leaderboard holograms auto-refresh on an interval
+
+### Included leaderboards
+
+| Id | Stat |
+|----|------|
+| `kills` | Player kills |
+| `entity_kills` | Mob kills |
+| `deaths` | Deaths |
+| `money` | Balance (Ignite) |
+| `playtime` | Minutes online |
+| `blocks_broken` | Blocks mined |
+
+Add your own by copying a YAML in `leaderboards/` and setting `stat`, `title`, `order`, `top`, and line formats.
+
+### Commands
+
 
