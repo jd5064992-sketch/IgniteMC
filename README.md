@@ -1,0 +1,115 @@
+# Ignite
+
+**Ignite** is a modular Minecraft plugin suite for **Paper, Purpur, Spigot, and Bukkit (1.21.x)**.
+
+One core plugin handles the essentials of a survival/economy server. Optional **Ignite Extras** add NPCs, crates, custom mobs, and custom items — each as its own jar so you only run what you need.
+
+---
+
+## Suite overview
+
+| Plugin | Jar | Role |
+|--------|-----|------|
+| **Ignite** | `Ignite.jar` | Core all-in-one (economy, homes, warps, shops, regions, kits, GUIs…) |
+| **IgniteNPCs** | `IgniteNPCs.jar` | Custom NPCs with dialogue, commands, combat, paths |
+| **IgniteCrates** | `IgniteCrates.jar` | Crates, keys, streaks, playtime rewards, key quests |
+| **IgniteMobs** | `IgniteMobs.jar` | YAML custom mobs (AI, tame, ride, natural spawn, key drops) |
+| **IgniteItems** | `IgniteItems.jar` | YAML custom weapons, tools, food, blocks, usable items |
+
+All plugins target **Java 21**, **api-version 1.21**, and avoid NMS where possible so **one jar works across the 1.21.x line** on Paper / Purpur / Spigot / Bukkit.
+
+---
+
+## Ignite (core)
+
+All-in-one replacement for many common plugins:
+
+- **Economy** — balances, pay, YAML storage (SQL-ready abstraction)
+- **Homes** — set / delete / teleport, limits
+- **Warps** — server warps
+- **TPA** — request / accept / deny
+- **RTP** — random teleport
+- **Server shops** — GUI categories, buy/sell, `/sell`
+- **Player shops** — online shops + chest shops
+- **Kits** — claim GUI, cooldowns, starter kits, player kits for shops
+- **Regions** — wand selection, flags (PvP, build, mobs, etc.), enter/leave messages
+- **GUI menus** — YAML-driven `/menu` (shops, homes, warps, kits, player shops)
+- **Logging** — economy, shops, staff actions under `plugins/Ignite/logs/`
+- **Public API** — `IgniteAPI` for economy, homes, warps
+
+### Main commands (core)
+
+
+---
+
+## IgniteNPCs
+
+Citizens-style NPCs without a heavy dependency stack.
+
+- Create NPCs from living entity types (villager, zombie, golem, armor stand, …)
+- **Editor GUI** — `/npc` or shift-right-click an NPC
+- Click actions: player or console commands
+- Dialogue lines (cycle on click)
+- Look at players, wander, path points
+- Hostile / attackable toggles
+- Equipment + CustomModelData hooks for resource packs
+
+---
+
+## IgniteCrates
+
+Crate and key system with progression hooks.
+
+- Physical crates (right-click to open, left-click to preview)
+- **Rarities:** Common → Uncommon → Rare → Epic → Legendary (weighted rolls)
+- **Keys** — physical items (PDC + CustomModelData) or virtual balances
+- **Cooldowns** per crate: none / hourly / daily / weekly
+- **Login streaks** — `/daily` with configurable day rewards
+- **Playtime rewards** — automatic keys after playtime milestones
+- **Quests** — break blocks, kill mobs, walk, streak, playtime → keys
+
+
+---
+
+## IgniteMobs
+
+MythicMobs-inspired custom mobs defined in YAML.
+
+- One file per mob under `plugins/IgniteMobs/mobs/`
+- Stats: health, damage, speed, follow range
+- AI: wander, attack players, attack selected mob types
+- **Tame** (item), **sit**, **fight for owner**, **rideable**
+- Movement modes: land / flying / water
+- Natural spawning (worlds, Y, biomes, weights)
+- Soft hooks: **Ignite** regions, **IgniteCrates** key drops on kill
+- Spawn eggs and `/imob spawn`
+
+Example mobs: Fire Wolf, Sky Guardian, Reef Serpent, Pack Boar.
+
+---
+
+## IgniteItems
+
+Custom items defined like mobs — one YAML per item.
+
+| Type | Examples of options |
+|------|---------------------|
+| **WEAPON** | Damage, attack speed, durability, fire chance, on-hit effects |
+| **TOOL** | Dig speed, preferred blocks, vein-mine, durability |
+| **FOOD** | Hunger, saturation, always-edible, potion effects |
+| **BLOCK** | Place a different block than the item’s base material |
+| **MISC** | Right-click commands, cooldown, consume, particles |
+
+
+---
+
+## Building from source
+
+Each module is a standard Maven project (`Java 21`, Spigot API):
+
+```bash
+cd Ignite && mvn clean package          # → target/Ignite.jar
+cd IgniteNPCs && mvn clean package      # → target/IgniteNPCs.jar
+cd IgniteCrates && mvn clean package    # → target/IgniteCrates.jar
+cd IgniteMobs && mvn clean package      # → target/IgniteMobs.jar
+cd IgniteItems && mvn clean package     # → target/IgniteItems.jar
