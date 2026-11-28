@@ -113,3 +113,32 @@ cd IgniteNPCs && mvn clean package      # → target/IgniteNPCs.jar
 cd IgniteCrates && mvn clean package    # → target/IgniteCrates.jar
 cd IgniteMobs && mvn clean package      # → target/IgniteMobs.jar
 cd IgniteItems && mvn clean package     # → target/IgniteItems.jar
+
+## IgniteAbilities
+
+Skill/ability engine for **IgniteMobs** and **IgniteItems**.
+
+Define abilities in `plugins/IgniteAbilities/abilities/*.yml`, then bind them in `config.yml` to mob ids and item ids.
+
+### Ability types
+
+| Type | Use case |
+|------|----------|
+| `PROJECTILE` | Fireballs, arrows, custom shots |
+| `METEOR` | Raining meteors on an area |
+| `CHARGE` | Rush / ram attack |
+| `LEAP` | Jump strike |
+| `NOVA` | Point-blank AoE + potion + knockback |
+| `SLASH` | Cone/arc melee burst |
+| `BLINK` | Short-range teleport |
+| `BUFF` | Self (or configured) potion effects |
+| `PHASE` | Boss phase at HP threshold; can chain other abilities |
+
+### Integration
+
+- **IgniteMobs** — `mob-bindings` in config; mobs auto-cast in combat (`mob-chance`), phases on low health
+- **IgniteItems** — right-click (`item-bindings`) and on-hit (`item-attack-bindings`)
+- Works without those plugins via `/iability cast <id>`
+
+### Commands
+
