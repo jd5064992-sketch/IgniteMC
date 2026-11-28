@@ -142,3 +142,46 @@ Define abilities in `plugins/IgniteAbilities/abilities/*.yml`, then bind them in
 
 ### Commands
 
+## IgniteTeams
+
+Player teams with a shared bank, private chat, team base, alliances, and friendly-fire protection.
+
+Soft-depends on **Ignite** for the economy (team bank). Without Ignite, a simple local balance is used so the plugin still runs.
+
+### Features
+
+- **Teams GUI** (`/team`) — create a team or browse and join existing ones
+- **Create team** — pick a name (2–16 characters) via GUI or `/team create <name>`
+- **Join / leave anytime** — `/team join <team>`, `/team leave`, or GUI buttons
+- **Team bank** — shared funds; deposit/withdraw via GUI or commands (hooks Ignite economy when available)
+- **Team chat** — `/tc <message>` or toggle team-chat mode so normal chat goes to the team only
+- **Team base** — leader sets home with `/team sethome`; members teleport with `/team home`
+- **No teammate PvP** — friendly fire off by default (configurable); allied players are protected too
+- **Alliances** — leaders request, accept, or remove alliances between teams
+- **Invites** — leaders can `/team invite <player>`
+- Leadership passes automatically if the leader leaves; empty teams are removed
+
+### Commands
+
+
+### GUI flow
+
+1. **Not in a team** — Create Team or Browse Teams  
+2. **Create** — type the team name in chat (or `cancel`)  
+3. **In a team** — My Team, Team Base, Team Bank, Team Chat, Alliances, Leave  
+
+Bank GUI shortcuts: left-click deposit 100, right-click withdraw 100; shift for 1000.
+
+### Config highlights
+
+```yaml
+settings:
+  max-members: 12
+  friendly-fire: false   # teammates (and allies) cannot hurt each other
+  chat-format: "&9[Team] &f{player}&7: &f{message}"
+
+bank:
+  min-deposit: 1
+  min-withdraw: 1
+
+
